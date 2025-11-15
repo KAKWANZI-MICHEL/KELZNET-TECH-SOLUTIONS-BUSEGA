@@ -1,0 +1,131 @@
+/* === Navbar container === */
+.navbar {
+  background-color: #271602;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2rem;
+  margin: 0;
+  height: 70px;
+  position: relative;
+  z-index: 10;
+  width: 100%;
+}
+
+/* === Logo section === */
+.logo {
+  display: flex;
+  align-items: center;
+  font-size: 1.2rem;
+  color: #fff;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+}
+
+/* Logo text - hidden by default, shows on hover */
+.logo-text {
+  opacity: 0;
+  transform: translateX(-10px);
+  transition: all 0.3s ease;
+  margin-left: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+/* Show logo text on hover */
+.logo:hover .logo-text {
+  opacity: 1;
+  transform: translateX(0);
+  margin-left: 0.5rem;
+}
+
+/* Logo icon */
+.logo-icon {
+  font-size: 0rem;
+  margin-right: 0.5rem;
+}
+
+/* Logo image */
+.logo-image {
+  width: 50px;
+}
+
+/* === Navigation Links Container === */
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 2rem;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  flex: 1;
+  padding-left: 2rem;
+}
+
+/* === Styling for each link inside nav bar === */
+.nav-links li a {
+  color: #fff;                  /* White link text */
+  font-weight: 500;            /* Medium font weight for better readability */
+  text-decoration: none;       /* Removes underline from links */
+  font-size: 16px;             /* Sets readable font size */
+  transition: all 0.3s ease;   /* Smooth transitions */
+  padding: 0.5rem 1rem;       /* Add padding for better click area */
+  border-radius: 6px;         /* Rounded corners */
+  display: block;             /* Better alignment */
+}
+
+/* === Hover effect for nav links === */
+.nav-links li a:hover {
+  color: #f7c66b;              /* Golden hover color */
+  background-color: rgba(247, 198, 107, 0.1);  /* Subtle background highlight */
+  transform: translateY(-1px); /* Slight lift effect */
+}
+
+/* === Hamburger Menu Icon (for small screens) === */
+.hamburger {
+  display: none;               /* Hidden by default (only shown on small screens) */
+  flex-direction: column;      /* Arranges the 3 bars vertically */
+  cursor: pointer;             /* Makes cursor a pointer (clickable) */
+  gap: 5px;                    /* Spacing between each line in hamburger icon */
+}
+
+/* === Hamburger menu lines (3 bars) === */
+.hamburger span {
+  height: 3px;                 /* Height of each bar */
+  width: 25px;                 /* Width of each bar */
+  background-color: #fff;      /* White color bars */
+  border-radius: 3px;          /* Rounded edges for a smoother look */
+}
+
+/* === Responsive styling for mobile/tablets (max width: 768px) === */
+@media (max-width: 768px) {
+  
+  /* Reset nav-links for mobile */
+  .nav-links {
+    position: absolute;
+    top: 70px;
+    right: 0;
+    width: 100%;
+    background-color: #271602;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 2rem 0;
+    display: none;
+    margin-left: 0;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  }
+
+  /* When nav is active (JS adds `.active`), show the links */
+  .nav-links.active {
+    display: flex;
+  }
+
+  /* Show hamburger on mobile */
+  .hamburger {
+    display: flex;
+  }
+}
